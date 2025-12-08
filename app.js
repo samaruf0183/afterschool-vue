@@ -1,11 +1,9 @@
 // app.js
 
-// Deployed backend on Render
-const API_BASE = 'https://afterschool-express.onrender.com';
-
-// Use this for all API calls
-// (If you ever want to test locally again, change this to 'http://localhost:3000')
-const BACKEND_BASE_URL = API_BASE;
+// For local testing
+const BACKEND_BASE_URL = 'http://localhost:3000';
+// When you want to point to Render directly, change BACKEND_BASE_URL to:
+// const BACKEND_BASE_URL = 'https://afterschool-express.onrender.com';
 
 new Vue({
   el: '#app',
@@ -26,7 +24,8 @@ new Vue({
       name: '',
       phone: ''
     },
-    checkoutMessage: ''
+    checkoutMessage: '',
+    checkoutSuccess: false      // 👈 NEW: flag to show success screen
   },
   computed: {
     sortedLessons() {
@@ -165,10 +164,19 @@ new Vue({
 
     toggleCart() {
       this.showCart = !this.showCart;
+
+      // If we are leaving the cart, reset success state + message
+      if (!this.showCart) {
+        this.checkoutSuccess = false;
+        this.checkoutMessage = '';
+      }
     },
 
     async checkout() {
       if (!this.canCheckout) return;
+
+      this.checkoutMessage = '';
+      this.checkoutSuccess = false;
 
       try {
         const items = this.cartItems.map((item) => ({
@@ -193,7 +201,7 @@ new Vue({
           throw new Error('Order failed');
         }
 
-        // PUT update spaces
+        // PUT update spaces for each lesson
         for (const item of this.cartItems) {
           const lesson = item.lesson;
           const newSpace = this.spacesLeft(lesson);
@@ -216,14 +224,20 @@ new Vue({
           }
         }
 
+        // Clear form + cart
         this.cartItems = [];
         this.order.name = '';
         this.order.phone = '';
+
+        // Show success screen
         this.checkoutMessage = 'Your order has been submitted successfully!';
+        this.checkoutSuccess = true;
+
       } catch (err) {
         console.error('Checkout error', err);
         this.checkoutMessage =
           'There was an error submitting your order. Please try again.';
+        this.checkoutSuccess = false;
       }
     }
   },
