@@ -1,8 +1,11 @@
 // app.js
 
-// For local testing, use your local backend
-// Later, change to Render/AWS URL
-const BACKEND_BASE_URL = 'http://localhost:3000';
+// Deployed backend on Render
+const API_BASE = 'https://afterschool-express.onrender.com';
+
+// Use this for all API calls
+// (If you ever want to test locally again, change this to 'http://localhost:3000')
+const BACKEND_BASE_URL = API_BASE;
 
 new Vue({
   el: '#app',

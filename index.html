@@ -79,6 +79,8 @@
         :key="lesson._id"
       >
         <div class="card h-100">
+
+          <!-- LESSON IMAGE (this is the bit you wanted) -->
           <img
             v-if="lesson.image"
             class="card-img-top"
@@ -86,6 +88,7 @@
             :alt="lesson.subject"
             onerror="this.style.display='none'"
           />
+
           <div class="card-body d-flex flex-column">
             <h5 class="card-title">
               <i class="fa fa-book-open me-2"></i>{{ lesson.subject }}
